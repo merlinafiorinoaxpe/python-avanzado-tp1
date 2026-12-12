@@ -1,8 +1,0 @@
-juan,7,8,6
-elsa,6,x,9
-mario,7,7,8
-camila,9,8,8
-bernardo,6,7,7
-martina,
-agustin,2.0,7.0,9.0
-nahuel,2.0,1.0,4.0
