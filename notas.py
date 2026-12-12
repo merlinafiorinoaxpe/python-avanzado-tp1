@@ -52,3 +52,30 @@ def guardar_resumen(notas, ruta):
                avisos.append(f"El alumno '{nombre}' no tiene notas.")
                archivo.write(f"{nombre}: sin notas\n")
    return avisos
+
+def estadisticas(notas):
+   mejor_prom = None
+   mejor_alumno = None
+   conteo = {
+       "Promociona": 0,
+       "Aprueba": 0,
+       "Recupera": 0,
+       "sin notas": 0,
+   }
+
+   for nombre, valores in notas.items():
+       try:
+           prom = promedio(valores)
+           condicion = estado(prom)
+           conteo[condicion] += 1
+           if mejor_prom is None or prom > mejor_prom:
+               mejor_prom = prom
+               mejor_alumno = nombre
+       except ValueError:
+           conteo["sin notas"] += 1
+
+   return {
+       "mejor_alumno": mejor_alumno,
+       "mejor_promedio": round(mejor_prom, 2) if mejor_prom is not None else None,
+       "conteo": conteo,
+   }
