@@ -27,3 +27,8 @@ def leer_notas(ruta):
        avisos.append(f"No se encontró el archivo '{ruta}'.")
 
    return notas, avisos
+
+def promedio(valores):
+   if not valores:
+       raise ValueError("La lista de notas está vacía.")
+   return sum(valores) / len(valores)
