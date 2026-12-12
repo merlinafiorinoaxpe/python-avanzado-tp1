@@ -79,3 +79,27 @@ def estadisticas(notas):
        "mejor_promedio": round(mejor_prom, 2) if mejor_prom is not None else None,
        "conteo": conteo,
    }
+class Alumno:
+   def __init__(self, nombre, notas=None):
+       self.nombre = nombre
+       self.notas = list(notas) if notas is not None else []
+
+   def promedio(self):
+       return promedio(self.notas)
+
+   def estado(self):
+       return estado(self.promedio())
+
+
+def guardar_resumen_alumnos(alumnos, ruta):
+   avisos = []
+   with open(ruta, "w", encoding="utf-8") as archivo:
+       for alumno in alumnos:
+           try:
+               prom = alumno.promedio()
+               condicion = alumno.estado()
+               archivo.write(f"{alumno.nombre}: {round(prom, 2)} ({condicion})\n")
+           except ValueError:
+               avisos.append(f"El alumno '{alumno.nombre}' no tiene notas.")
+               archivo.write(f"{alumno.nombre}: sin notas\n")
+   return avisos
