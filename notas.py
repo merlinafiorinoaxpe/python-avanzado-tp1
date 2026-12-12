@@ -39,3 +39,16 @@ def estado(prom):
    if prom >= 6:
        return "Aprueba"
    return "Recupera"
+
+def guardar_resumen(notas, ruta):
+   avisos = []
+   with open(ruta, "w", encoding="utf-8") as archivo:
+       for nombre, valores in notas.items():
+           try:
+               prom = promedio(valores)
+               condicion = estado(prom)
+               archivo.write(f"{nombre}: {round(prom, 2)} ({condicion})\n")
+           except ValueError:
+               avisos.append(f"El alumno '{nombre}' no tiene notas.")
+               archivo.write(f"{nombre}: sin notas\n")
+   return avisos
