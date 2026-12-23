@@ -10,3 +10,10 @@ class Hand:
 
     def can_hold(self, weight: float) -> bool:
         return weight <= self.capacity
+
+@dataclass(frozen=True)
+class Person:
+    name: str
+    total_strenght: float
+    left: Hand
+    right: Hand
