@@ -11,9 +11,21 @@ class Hand:
     def can_hold(self, weight: float) -> bool:
         return weight <= self.capacity
 
-@dataclass(frozen=True)
+@dataclass()
 class Person:
     name: str
     total_strength: float
     left: Hand
     right: Hand
+
+    def can_lift(self, item: Item) -> str:
+        if item.weight > self.total_strength:
+            return "cannot"
+        if self.left.can_hold(item.weight) or self.right.can_hold(item.weight):
+            return "one hand"
+        if item.weight <= self.left.capacity + self.right.capacity:
+            return "both hands"
+        if item.weight < 0:
+            raise ValueError("Weigth must be positive.")
+            
+
