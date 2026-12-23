@@ -14,6 +14,6 @@ class Hand:
 @dataclass(frozen=True)
 class Person:
     name: str
-    total_strenght: float
+    total_strength: float
     left: Hand
     right: Hand
