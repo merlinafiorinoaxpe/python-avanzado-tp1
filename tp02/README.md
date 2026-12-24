@@ -12,5 +12,4 @@ Models a basic lifting domain with `Item`, `Hand`, `Person`, and `Person.can_lif
 - **Immutability (`Item` with `frozen=True`)**: Prevents accidental mutation of an item's name or weight after creation.
 
 ## Run Tests
-```bash
 python3 -m tp02.main
