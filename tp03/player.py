@@ -21,6 +21,10 @@ class Console(Source):
     def play(self) -> str:
         return "Playing Console"
 
+class Vinyl(Source):
+    def play(self) -> str:
+        return "Playing Vinyl"
+
 # Audio player using the Strategy pattern
 class Player:
     """Audio player delegating playback to a Source strategy."""
