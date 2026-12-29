@@ -20,3 +20,18 @@ class Cd(Source):
 class Console(Source):
     def play(self) -> str:
         return "Playing Console"
+
+# Audio player using the Strategy pattern
+class Player:
+    """Audio player delegating playback to a Source strategy."""
+    
+    def __init__(self, source: Source | None = None) -> None:
+        self._source: Source = source if source is not None else Mp3()
+
+    def play(self) -> str:
+        return self._source.play()
+     
+    # Switch active source at runtime
+    def change_source(self, source: Source) -> None:
+        self._source = source
+
